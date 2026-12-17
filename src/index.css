@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  /* 
+    Coal & Amber Theme 
+    Note: Variables are still named gov-blue for compatibility, but the colors are now Amber.
+  */
+  --color-gov-blue: #f59e0b; /* amber-500 */
+  --color-gov-blue-dark: #d97706; /* amber-600 */
+  
+  --color-gov-bg: #f4f4f5; /* zinc-100 */
+  --color-gov-surface: #ffffff;
+  --color-gov-border: #e4e4e7; /* zinc-200 */
+  --color-gov-text: #09090b; /* zinc-950 */
+  --color-gov-text-muted: #52525b; /* zinc-500 */
+  
+  --color-alert-critical: #dc2626; /* red-600 */
+  --color-alert-warning: #ea580c; /* orange-600 */
+  --color-alert-success: #16a34a; /* green-600 */
+  --color-alert-info: #0284c7; /* sky-600 */
+}
+
+/* Dark mode overrides for the variables */
+.dark {
+  --color-gov-bg: #09090b; /* zinc-950 */
+  --color-gov-surface: #18181b; /* zinc-900 */
+  --color-gov-border: #27272a; /* zinc-800 */
+  --color-gov-text: #fafafa; /* zinc-50 */
+  --color-gov-text-muted: #a1a1aa; /* zinc-400 */
+}
+
+@layer base {
+  html, body {
+    background-color: var(--color-gov-bg);
+    color: var(--color-gov-text);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  .gov-card {
+    background-color: var(--color-gov-surface);
+    border: 1px solid var(--color-gov-border);
+    border-radius: 0.75rem; /* rounded-xl for modern SaaS feel */
+    box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05); /* clean flat shadow */
+    transition: box-shadow 0.2s ease-in-out;
+  }
+  
+  .gov-table-header {
+    background-color: var(--color-gov-bg);
+
+    color: var(--color-gov-text-muted);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+}
+
+/* Custom scrollbar - thinner and more elegant */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 8px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Dark mode map tiles */
+.dark .map-tiles {
+  filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+}

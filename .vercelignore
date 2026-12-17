@@ -1,0 +1,11 @@
+# Never upload local environment secrets to Vercel builds
+.env
+.env.*
+!.env.example
+
+# Build artifacts & dependencies
+node_modules
+dist
+dist-ssr
+.git
+*.tsbuildinfo

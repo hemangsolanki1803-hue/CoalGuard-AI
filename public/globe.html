@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Globe</title>
+  <style>
+    body { 
+      margin: 0; 
+      padding: 0; 
+      background: transparent; 
+      overflow: hidden; 
+      width: 100vw;
+      height: 100vh;
+    }
+    #root { 
+      width: 100%; 
+      height: 100%; 
+    }
+  </style>
+  <!-- Provide an import map so the Framer module can resolve its bare imports like 'react' -->
+  <script type="importmap">
+    {
+      "imports": {
+        "react": "https://esm.sh/react@18.2.0",
+        "react/jsx-runtime": "https://esm.sh/react@18.2.0/jsx-runtime",
+        "react-dom/client": "https://esm.sh/react-dom@18.2.0/client",
+        "framer": "https://esm.sh/framer",
+        "framer-motion": "https://esm.sh/framer-motion@10.16.4"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="module">
+    import React from 'react';
+    import { createRoot } from 'react-dom/client';
+    // Import the exact Framer module requested by the user
+    import TacticalGlobe3D from 'https://framer.com/m/TacticalGlobe3D-uVMtXj.js@UhPxNuaENi2YMvlzEzft';
+
+    const root = createRoot(document.getElementById('root'));
+    // Render the Globe filling the container
+    root.render(React.createElement(TacticalGlobe3D, { style: { width: '100%', height: '100%' } }));
+  </script>
+</body>
+</html>
