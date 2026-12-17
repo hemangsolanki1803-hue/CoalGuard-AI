@@ -1,5 +1,7 @@
 # CoalGuard AI — National Coal Governance & Mine Safety Network
 
+**Live Demo:** [https://coalguard-ai-blue.vercel.app](https://coalguard-ai-blue.vercel.app)
+
 Centralized e-governance command, IoT telemetry, AI hazard prediction, and statutory compliance platform designed for coal mining oversight across Coal India subsidiaries (`ECL`, `BCCL`, `CCL`, `SECL`, `WCL`, `MCL`, `NCL`) under **Coal Mines Regulations (CMR) 2017** and **Directorate General of Mines Safety (DGMS)** frameworks.
 
 ## Key Capabilities & Modules
